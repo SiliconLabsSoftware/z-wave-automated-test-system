@@ -195,6 +195,7 @@ namespace ZatsTestConsole
                     }
                 }
                 cmdLineSettings.UseCLI = commands.ContainsKey(CmdLineArgs.USE_CLI);
+                cmdLineSettings.EnableRtt = commands.ContainsKey(CmdLineArgs.RTT_ENABLE);
             }
             if (cmdLineSettings.HasParseError)
             {
