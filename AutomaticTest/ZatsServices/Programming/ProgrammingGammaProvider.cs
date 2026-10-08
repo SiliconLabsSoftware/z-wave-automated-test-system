@@ -26,6 +26,27 @@ namespace Zats.Services
         public ProgrammingGammaProvider(string appPath, Action<bool, string> logAction)
             : base(appPath, logAction) { }
 
+        /// <summary>
+        /// Commander shares the J-Link adapter with an RTT session. Stop that probe, run the command, then start capture again.
+        /// </summary>
+        protected new int ProgrammerAction(string args, string message, int timeoutMs)
+        {
+            return ProgrammerAction(args, message, timeoutMs, out string output);
+        }
+
+        protected new int ProgrammerAction(string args, string message, int timeoutMs, out string output)
+        {
+            RttLogManager.StopForCommanderArgs(args);
+            try
+            {
+                return base.ProgrammerAction(args, message, timeoutMs, out output);
+            }
+            finally
+            {
+                RttLogManager.StartForCommanderArgs(args);
+            }
+        }
+
         public int EraseSample(DeviceHostClient deviceHostClient)
         {
             int ret = 0;
