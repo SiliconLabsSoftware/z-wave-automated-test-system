@@ -137,7 +137,12 @@ namespace ZatsTestConsole
         /// Use CLI to interact with End Device, available since 7.22.0 version.
         /// </summary>
         public static CmdLineArgument USE_CLI = new CmdLineArgument("-ucli", "--use-cli",
-            "Use CLI to manipulate the DUTs' behavior.", false, "command");        
+            "Use CLI to manipulate the DUTs' behavior.", false, "command");
+        /// <summary>
+        /// Capture per-device Simplicity Commander RTT logs into the test-case report folder.
+        /// </summary>
+        public static CmdLineArgument RTT_ENABLE = new CmdLineArgument("-rtt", "--rttEnable",
+            "Enable RTT debug capture. Writes one .rtt.log per device into the test-case report folder. Off unless this option is set.");        
         /// <summary>
         /// Print HELP text
         /// </summary>
@@ -177,6 +182,7 @@ namespace ZatsTestConsole
                     IP_FILTER,
                     ZNIFFER_IS_VIRTUAL,
                     USE_CLI,
+                    RTT_ENABLE,
                     HELP,
                 };
             }
@@ -284,6 +290,7 @@ namespace ZatsTestConsole
         public string CommanderAppPath;
         public string IPFilter;
         public bool UseCLI;
+        public bool EnableRtt;
         public bool HasHelp;
         public string Help;
 

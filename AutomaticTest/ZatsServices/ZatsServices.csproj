@@ -235,6 +235,7 @@
     <Compile Include="RailTestApp\RailService.cs" />
     <Compile Include="RailTestApp\RailCommands.cs" />
     <Compile Include="RailTestApp\RailZWaveRegions.cs" />
+    <Compile Include="Rtt\RttLogManager.cs" />
     <Compile Include="SampleApplication\BaseApplicationProviders\IDoorLookKeypadProvider.cs" />
     <Compile Include="SampleApplication\BaseApplicationProviders\ILEDBulbProvider.cs" />
     <Compile Include="SampleApplication\BaseApplicationProviders\IMultilevelSensorProvider.cs" />
@@ -499,6 +500,7 @@
     <None Include="Configuration\ZatsDefinition.xsd" />
     <None Include="Configuration\ZatsProfile.ps1" />
     <None Include="Configuration\ZatsProfile.xsd" />
+    <None Include="Rtt\README.md" />
     <None Include="Uic\Unify configs\zwave_poll_config.yaml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
