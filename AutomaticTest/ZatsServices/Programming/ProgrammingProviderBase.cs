@@ -51,13 +51,24 @@ namespace Zats.Services
         /// </summary>
         protected int ProgrammerAction(string args, string message, int timeoutMs, out string output)
         {
-            int ret = _toolRunner.Run(_appPath, args, timeoutMs, out output);
-            LogProgrammerAction(ret, $"{message} args:{args}");
-            if (ret != 0)
+            using (BeginProgrammerAction(args))
             {
-                _logAction(false, output);
+                int ret = _toolRunner.Run(_appPath, args, timeoutMs, out output);
+                LogProgrammerAction(ret, $"{message} args:{args}");
+                if (ret != 0)
+                {
+                    _logAction(false, output);
+                }
+                return ret;
             }
-            return ret;
+        }
+
+        /// <summary>
+        /// Optional scope around a programmer tool run (e.g. pause RTT so Commander can lock the adapter).
+        /// </summary>
+        protected virtual IDisposable BeginProgrammerAction(string args)
+        {
+            return null;
         }
     }
 }

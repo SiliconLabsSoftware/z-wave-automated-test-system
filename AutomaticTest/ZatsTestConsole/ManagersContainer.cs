@@ -39,6 +39,7 @@ namespace ZatsTestConsole
         public IEmulatedDeviceManager EmulatedDeviceManager { get; private set; }
         public PCControllerDeviceManager PCControllerDeviceManager { get; private set; }
         private StorageHeader _storageHeader;
+        private RttLogManager _rttLogManager;
         private readonly string KEY_FOLDER_NAME = "_SecurityKeys";
         private string _keyDir;
         private string _keyDirArchive;
@@ -207,9 +208,28 @@ namespace ZatsTestConsole
 
         public void Dispose()
         {
+            StopRttCapture();
             ZipManager.Dispose();
             PCControllerDeviceManager.Dispose();
             _swriter.Close();
+        }
+
+        internal void StartRttCapture(Action<bool, string> logAction)
+        {
+            if (string.IsNullOrEmpty(ActiveProfile?.CommanderAppPath))
+            {
+                return;
+            }
+            if (_rttLogManager == null)
+            {
+                _rttLogManager = new RttLogManager(ActiveProfile.CommanderAppPath, logAction);
+            }
+            _rttLogManager.Start(DeviceManager.Devices.Values, ReportManager.TestCaseFolder);
+        }
+
+        internal void StopRttCapture()
+        {
+            _rttLogManager?.StopAll();
         }
 
         internal void OpenStorageWriters()

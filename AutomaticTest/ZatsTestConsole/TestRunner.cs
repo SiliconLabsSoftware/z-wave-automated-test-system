@@ -751,6 +751,10 @@ namespace ZatsTestConsole
                                                         ZatsUtils.SaveZatsCache(zatsCache, Directory.GetCurrentDirectory());
                                                         if (setupSucceeded)
                                                         {
+                                                            if (_cmdLineSettings.EnableRtt)
+                                                            {
+                                                                managersContainer.StartRttCapture(consoleOutPut.ReportDiagnosticToConsole);
+                                                            }
                                                             StorageHeader.Comment = ActiveProfile.Name;
                                                             connectSucceeded = zatsEnvironment.Connect(_cmdLineSettings);
                                                             consoleOutPut.ReportConnectionStatusToConsole(managersContainer, tcDefinition);
@@ -848,6 +852,7 @@ namespace ZatsTestConsole
                                                         managersContainer.ReportManager.FinalizeDevice();
                                                         managersContainer.MeshRouterManager.FinalizeDevices();
 
+                                                        managersContainer.StopRttCapture();
                                                         managersContainer.CloseStorageWriters();
                                                         Thread.Sleep(300);
                                                         if (_cmdLineSettings.RunServiceType == RunServiceType.PCControllerUI)
