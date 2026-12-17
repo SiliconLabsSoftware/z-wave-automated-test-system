@@ -36,6 +36,7 @@ namespace Zats.Services
         private readonly Action<bool, string> _logAction;
         private readonly string _commanderPath;
         private string _logDirectory;
+        private string _testCaseLogName;
 
         public RttLogManager(string commanderPath, Action<bool, string> logAction)
         {
@@ -43,7 +44,7 @@ namespace Zats.Services
             _logAction = logAction ?? ((ok, message) => { });
         }
 
-        public void Start(IEnumerable<DeviceHostClient> hosts, string logDirectory)
+        public void Start(IEnumerable<DeviceHostClient> hosts, string logDirectory, string testCaseLogName)
         {
             StopAll();
             if (string.IsNullOrEmpty(_commanderPath) || !File.Exists(_commanderPath))
@@ -59,6 +60,7 @@ namespace Zats.Services
 
             Directory.CreateDirectory(logDirectory);
             _logDirectory = logDirectory;
+            _testCaseLogName = testCaseLogName;
             var toStart = new List<RttSession>();
             lock (_gate)
             {
@@ -247,7 +249,7 @@ namespace Zats.Services
         private string BuildLogPath(DeviceHost host, string probeKey)
         {
             string alias = string.IsNullOrEmpty(host.Alias) ? "device" : host.Alias;
-            string fileName = SanitizeFileName($"{probeKey}_{alias}.rtt.log");
+            string fileName = SanitizeFileName($"{_testCaseLogName}_{probeKey}_{alias}.rtt.log");
             return Path.Combine(_logDirectory, fileName);
         }
 

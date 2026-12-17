@@ -224,7 +224,7 @@ namespace ZatsTestConsole
             {
                 _rttLogManager = new RttLogManager(ActiveProfile.CommanderAppPath, logAction);
             }
-            _rttLogManager.Start(DeviceManager.Devices.Values, ReportManager.TestCaseFolder);
+            _rttLogManager.Start(DeviceManager.Devices.Values, ReportManager.TestCaseFolder, ReportManager.TestCaseLogName);
         }
 
         internal void StopRttCapture()
